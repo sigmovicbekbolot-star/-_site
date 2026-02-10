@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <title>Аба ырайы кызматы</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+</head>
+<body>
+    <section class="section">
+        <div class="container">
+            <h1 class="title has-text-centered">Аба ырайын билүү</h1>
+
+            <div class="columns is-centered">
+                <div class="column is-half">
+                    <form method="POST" class="box">
+                        {% csrf_token %}
+                        <div class="field has-addons">
+                            <div class="control is-expanded">
+                                <input class="input" type="text" name="city" placeholder="Шаардын атын жазыңыз (мис: Bishkek)">
+                            </div>
+                            <div class="control">
+                                <button class="button is-info">Издөө</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    {% if weather %}
+                        {% if weather.error %}
+                            <div class="notification is-danger">{{ weather.error }}</div>
+                        {% else %}
+                            <div class="box has-text-centered">
+                                <p class="is-size-3"><b>{{ weather.city }}</b></p>
+                                <p class="is-size-1">{{ weather.temperature }} °C</p>
+                                <p class="is-capitalized">{{ weather.description }}</p>
+                                <figure class="image is-inline-block">
+                                    <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="weather icon">
+                                </figure>
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
